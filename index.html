@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field &amp; Faith: daily devotionals for your work and your life</title>
+<meta name="description" content="Field & Faith writes a daily devotional for your line of work and what you're carrying. English and Spanish. Coming Easter 2027.">
+<meta property="og:title" content="Field & Faith">
+<meta property="og:description" content="Daily devotionals written for your work and your life. English & Español. Coming Easter 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --green:#1E3F32; --green2:#16301F; --brass:#C99A49; --brass-ink:#86601C; --off:#FAF9F6; --ink:#16291F; --mut:#57635C; --line:#E6E1D6; }
+  * { box-sizing:border-box; margin:0; }
+  body { font-family:Inter, system-ui, sans-serif; color:var(--ink); background:var(--off); line-height:1.6; }
+  h1, h2, h3 { font-family:"Source Serif 4", Georgia, serif; line-height:1.15; }
+  a { color:inherit; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+  .eyebrow { font-weight:600; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--brass); }
+
+  header { background:linear-gradient(180deg,var(--green),var(--green2)); color:var(--off); position:relative; overflow:hidden; border-top:4px solid var(--brass); }
+  header svg.field { position:absolute; inset:auto 0 0 0; width:100%; height:45%; opacity:.5; }
+  nav { display:flex; align-items:center; justify-content:space-between; padding:20px 0; position:relative; }
+  .brand { display:flex; align-items:center; gap:10px; font-family:"Source Serif 4", serif; font-weight:700; font-size:22px; text-decoration:none; }
+  .lang { background:none; border:1px solid rgba(250,249,246,.35); color:var(--off); border-radius:999px; padding:6px 14px; font:500 14px Inter, sans-serif; cursor:pointer; }
+  .hero { display:grid; grid-template-columns:1.2fr .8fr; gap:48px; align-items:center; padding:56px 0 96px; position:relative; }
+  .hero h1 { font-size:clamp(38px,6vw,64px); margin:14px 0 18px; }
+  .hero p.lead { font-size:19px; color:#E3DED2; max-width:34em; }
+  .cta { display:inline-block; margin-top:28px; background:var(--brass); color:var(--green2); font-weight:600; padding:14px 26px; border-radius:10px; text-decoration:none; font-size:17px; }
+  .cta:hover { filter:brightness(1.07); }
+  .note { margin-top:12px; font-size:14px; color:#B9C3BD; }
+
+  .phone { background:var(--off); color:var(--ink); border-radius:28px; padding:22px; box-shadow:0 30px 60px rgba(0,0,0,.35); border:6px solid #0D1813; max-width:340px; justify-self:center; }
+  .phone .top { background:var(--green); color:var(--off); border-radius:14px; padding:14px; display:flex; gap:12px; align-items:center; }
+  .phone .top small { color:#D9D3C4; display:block; font-size:12px; }
+  .phone .top b { font-family:"Source Serif 4", serif; font-size:18px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; margin-top:12px; position:relative; overflow:hidden; }
+  .card::before { content:""; position:absolute; inset:0 0 auto 0; height:2px; background:var(--brass); }
+  .card .k { font-weight:600; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--brass-ink); }
+  .card h3 { font-size:20px; margin:4px 0 6px; }
+  .card .v { font-family:"Source Serif 4", serif; color:var(--brass-ink); font-size:14px; line-height:1.5; }
+  .card p { font-size:13.5px; margin-top:8px; color:#2b3a32; }
+
+  section { padding:80px 0; }
+  section h2 { font-size:clamp(28px,4vw,40px); margin:10px 0 14px; }
+  section .sub { color:var(--mut); font-size:18px; max-width:40em; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:40px; }
+  .feat { background:#fff; border:1px solid var(--line); border-radius:14px; padding:24px; }
+  .feat h3 { font-size:21px; margin:10px 0 6px; }
+  .feat p { color:var(--mut); font-size:15.5px; }
+  .chips { display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
+  .chip { border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:8px 16px; font-weight:500; font-size:15px; }
+
+  .band { background:var(--green); color:var(--off); }
+  .band .sub { color:#D9D3C4; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:36px; }
+  .plan { border:1px solid rgba(250,249,246,.2); border-radius:14px; padding:26px; }
+  .plan h3 { font-size:23px; }
+  .plan p { color:#D9D3C4; margin-top:8px; }
+  .help { border-left:4px solid var(--brass); background:#fff; border-radius:10px; padding:20px 24px; margin-top:32px; }
+
+  footer { background:#0D1813; color:#A9B5AE; padding:48px 0; font-size:15px; }
+  footer .row { display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; align-items:center; }
+  footer a { color:var(--off); text-decoration:none; }
+
+  @media (max-width:820px) {
+    .hero { grid-template-columns:1fr; padding:32px 0 72px; }
+    .grid { grid-template-columns:1fr; }
+    .two { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <clipPath id="heart"><path d="M100 176C46 138 26 104 34 74C42 44 80 34 100 62C120 34 158 44 166 74C174 104 154 138 100 176Z"/></clipPath>
+    <symbol id="logo" viewBox="0 0 200 200">
+      <g clip-path="url(#heart)" stroke="#C99A49" stroke-width="5">
+        <line x1="-40" y1="200" x2="80" y2="40"/><line x1="-24" y1="200" x2="96" y2="40"/><line x1="-8" y1="200" x2="112" y2="40"/><line x1="8" y1="200" x2="128" y2="40"/><line x1="24" y1="200" x2="144" y2="40"/><line x1="40" y1="200" x2="160" y2="40"/><line x1="56" y1="200" x2="176" y2="40"/><line x1="72" y1="200" x2="192" y2="40"/><line x1="88" y1="200" x2="208" y2="40"/><line x1="104" y1="200" x2="224" y2="40"/><line x1="120" y1="200" x2="240" y2="40"/><line x1="136" y1="200" x2="256" y2="40"/>
+      </g>
+      <path d="M100 176C46 138 26 104 34 74C42 44 80 34 100 62C120 34 158 44 166 74C174 104 154 138 100 176Z" fill="none" stroke="#C99A49" stroke-width="6"/>
+      <path d="M92 26H108V72H156V88H108V178H92V88H44V72H92Z" fill="#1E3F32" stroke="#C99A49" stroke-width="6" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <svg class="field" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+    <g stroke="#2E5A48" stroke-width="2" fill="none" id="furrows"></g>
+  </svg>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#"><svg width="36" height="36"><use href="#logo"/></svg>Field &amp; Faith</a>
+      <button class="lang" id="lang" aria-label="Español">Español</button>
+    </nav>
+    <div class="hero">
+      <div>
+        <div class="eyebrow" data-t="eyebrow">Coming Easter 2027 · iPhone &amp; Android</div>
+        <h1 data-t="h1">Faith for the life you actually live.</h1>
+        <p class="lead" data-t="lead">Field &amp; Faith writes a short devotional every morning for your line of work and whatever you're carrying, whether you're pouring concrete, working a twelve-hour shift, driving the night route or raising kids at home.</p>
+        <a class="cta" id="cta" href="mailto:hello@fieldfaithapp.com?subject=Early%20access%20to%20Field%20%26%20Faith&body=Count%20me%20in%20for%20early%20access.%0A%0AName%3A%0AWhat%20I%20do%20for%20work%3A%0AZIP%20code%3A" data-t="cta">Get early access</a>
+        <div class="note" data-t="note">Free to try. English and Spanish.</div>
+      </div>
+      <div class="phone" aria-label="Example First Shift">
+        <div class="top"><svg width="40" height="40"><use href="#logo"/></svg><div><small data-t="pdate">Monday morning</small><b data-t="pgreet">Good morning, Marcus.</b></div></div>
+        <div class="card">
+          <div class="k" data-t="pk">First Shift · for trades</div>
+          <h3 data-t="ptitle">A Mind to Work</h3>
+          <div class="v" data-t="pverse">“For the people had a mind to work.” (Nehemiah 4:6)</div>
+          <p data-t="pbody">Some days you're short a man, the inspector is late and the weather turns. You can't control any of that. You can control the mind you bring to it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <div class="eyebrow" data-t="s1e">What you get</div>
+      <h2 data-t="s1h">Written for your work, not someone else's.</h2>
+      <p class="sub" data-t="s1p">Tell it a little about your life once. Every morning it meets you there, with Scripture and one thing to do today.</p>
+      <div class="grid">
+        <div class="feat"><div class="eyebrow" data-t="f1e">Every morning</div><h3 data-t="f1h">First Shift</h3><p data-t="f1p">A two-minute devotional written for your job and your season of life, read to you if you like.</p></div>
+        <div class="feat"><div class="eyebrow" data-t="f2e">Any time</div><h3 data-t="f2h">Talk</h3><p data-t="f2p">Say what's going on in your own words. Get Scripture, Bible stories and a prayer that fit.</p></div>
+        <div class="feat"><div class="eyebrow" data-t="f3e">3 to 30 days</div><h3 data-t="f3h">Plans</h3><p data-t="f3p">Reading plans built around what you're facing: grief, marriage, money, recovery, anxiety and more.</p></div>
+        <div class="feat"><div class="eyebrow" data-t="f4e">Private</div><h3 data-t="f4h">Journal</h3><p data-t="f4p">Write it down and track your prayers. Locked to you. Nobody else sees it, not your church and not your employer.</p></div>
+        <div class="feat"><div class="eyebrow" data-t="f5e">Offline</div><h3 data-t="f5h">The whole Bible</h3><p data-t="f5p">King James and Reina-Valera 1909, stored on your phone so it works on a jobsite with no signal.</p></div>
+        <div class="feat"><div class="eyebrow" data-t="f6e">Always free</div><h3 data-t="f6h">Help</h3><p data-t="f6p">Local support groups by ZIP code, and the 988 crisis line in English and Spanish, never behind a paywall.</p></div>
+      </div>
+      <div class="chips" aria-label="Who it's for">
+        <span class="chip" data-t="c1">Construction &amp; trades</span><span class="chip" data-t="c2">Nurses &amp; healthcare</span><span class="chip" data-t="c3">Teachers</span><span class="chip" data-t="c4">Drivers</span><span class="chip" data-t="c5">Farmers &amp; ranchers</span><span class="chip" data-t="c6">First responders</span><span class="chip" data-t="c7">Parents at home</span><span class="chip" data-t="c8">People in recovery</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="eyebrow" data-t="s2e">For churches and crews</div>
+      <h2 data-t="s2h">Give your people a better start to the day.</h2>
+      <p class="sub" data-t="s2p">One plan covers everyone. Your church's own groups and care contacts show up in the Help tab. You only ever see anonymous totals, never anyone's answers or journal.</p>
+      <div class="two">
+        <div class="plan"><div class="eyebrow" data-t="p1e">Churches</div><h3 data-t="p1h">Church plan</h3><p data-t="p1p">Your ministries and recovery groups, front and center for your members. We're looking for a few pilot churches now.</p></div>
+        <div class="plan"><div class="eyebrow" data-t="p2e">Employers</div><h3 data-t="p2h">Crew plan</h3><p data-t="p2p">A benefit your crew will actually use, in English and Spanish. Private for every worker.</p></div>
+      </div>
+      <a class="cta" href="mailto:hello@fieldfaithapp.com?subject=Field%20%26%20Faith%20for%20our%20church%20or%20crew" data-t="cta2">Talk to us</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="help">
+        <strong data-t="hh">If you're struggling right now,</strong> <span data-t="hp">call or text 988 to reach the Suicide &amp; Crisis Lifeline, any time, day or night. En español: llame al 988 y marque 2, o envíe AYUDA al 988.</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div><a class="brand" href="#"><svg width="28" height="28"><use href="#logo"/></svg>Field &amp; Faith</a></div>
+    <div>@fieldfaithapp on Instagram, Facebook, TikTok, YouTube and X · <a href="mailto:hello@fieldfaithapp.com">hello@fieldfaithapp.com</a></div>
+  </div>
+</footer>
+
+<script>
+  // furrows in the header
+  var g = document.getElementById('furrows'), d = '';
+  for (var i = -12; i <= 36; i++) d += 'M' + (i * 40) + ' 300 L' + (560 + i * 4) + ' 0 ';
+  var p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', d); g.appendChild(p);
+
+  var ES = {
+    eyebrow: 'Llega en Semana Santa 2027 · iPhone y Android',
+    h1: 'Fe para la vida que realmente vives.',
+    lead: 'Field & Faith escribe un devocional corto cada mañana para tu trabajo y lo que estás cargando, ya sea que estés vaciando concreto, trabajando un turno de doce horas, manejando de noche o criando hijos en casa.',
+    cta: 'Quiero acceso anticipado', note: 'Pruébalo gratis. En inglés y español.',
+    pdate: 'Lunes por la mañana', pgreet: 'Buenos días, Marcos.', pk: 'Primer Turno · para oficios', ptitle: 'Ánimo para trabajar',
+    pverse: '“Y el pueblo tuvo ánimo para obrar.” (Nehemías 4:6)',
+    pbody: 'Hay días en que te falta un hombre, el inspector llega tarde y cambia el clima. No puedes controlar nada de eso. Sí puedes controlar el ánimo que traes.',
+    s1e: 'Lo que recibes', s1h: 'Escrito para tu trabajo, no para el de otro.',
+    s1p: 'Cuéntale un poco de tu vida una sola vez. Cada mañana te encuentra ahí, con la Escritura y una cosa para hacer hoy.',
+    f1e: 'Cada mañana', f1h: 'Primer Turno', f1p: 'Un devocional de dos minutos escrito para tu trabajo y tu etapa de vida, y te lo lee si quieres.',
+    f2e: 'A cualquier hora', f2h: 'Hablar', f2p: 'Di lo que te pasa con tus propias palabras. Recibe Escritura, historias bíblicas y una oración que te queden.',
+    f3e: 'De 3 a 30 días', f3h: 'Planes', f3p: 'Planes de lectura sobre lo que enfrentas: duelo, matrimonio, dinero, recuperación, ansiedad y más.',
+    f4e: 'Privado', f4h: 'Diario', f4p: 'Escríbelo y lleva tus oraciones. Solo tú lo ves. Ni tu iglesia ni tu empleador.',
+    f5e: 'Sin señal', f5h: 'Toda la Biblia', f5p: 'Reina-Valera 1909 y King James, guardadas en tu teléfono para que funcionen en la obra sin señal.',
+    f6e: 'Siempre gratis', f6h: 'Ayuda', f6p: 'Grupos de apoyo cerca de ti por código postal, y la línea de crisis 988 en español e inglés, nunca detrás de un pago.',
+    c1: 'Construcción y oficios', c2: 'Enfermería y salud', c3: 'Maestros', c4: 'Choferes', c5: 'Agricultores y ganaderos', c6: 'Rescatistas', c7: 'Padres en casa', c8: 'Personas en recuperación',
+    s2e: 'Para iglesias y cuadrillas', s2h: 'Dale a tu gente un mejor comienzo del día.',
+    s2p: 'Un solo plan cubre a todos. Los grupos y contactos de tu iglesia aparecen en la sección de Ayuda. Solo ves totales anónimos, nunca las respuestas ni el diario de nadie.',
+    p1e: 'Iglesias', p1h: 'Plan para iglesias', p1p: 'Tus ministerios y grupos de recuperación, al frente para tus miembros. Estamos buscando algunas iglesias piloto.',
+    p2e: 'Empleadores', p2h: 'Plan para cuadrillas', p2p: 'Un beneficio que tu cuadrilla sí va a usar, en español e inglés. Privado para cada trabajador.',
+    cta2: 'Hablemos', hh: 'Si estás pasando por un momento difícil,',
+    hp: 'llama o envía un mensaje al 988, a cualquier hora. Llama al 988 y marca 2 para español, o envía AYUDA al 988.'
+  };
+  var EN = {};
+  document.querySelectorAll('[data-t]').forEach(function (el) { EN[el.dataset.t] = el.textContent; });
+  var lang = 'en', btn = document.getElementById('lang');
+  btn.onclick = function () {
+    lang = lang === 'en' ? 'es' : 'en';
+    var T = lang === 'es' ? ES : EN;
+    document.querySelectorAll('[data-t]').forEach(function (el) { if (T[el.dataset.t]) el.textContent = T[el.dataset.t]; });
+    document.documentElement.lang = lang;
+    btn.textContent = lang === 'es' ? 'English' : 'Español';
+    btn.setAttribute('aria-label', btn.textContent);
+  };
+</script>
+</body>
+</html>
